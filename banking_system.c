@@ -709,7 +709,7 @@ void accountMenu(Account acc) {
 
         // switch chooses the action matching the menu number.
 switch (choice) {
-            case 1: showDashboard(&acc); break;
+   case 1: showDashboard(&acc); break;
             case 2: checkBalance(&acc); break;
             case 3: depositMoney(&acc); break;
             case 4: withdrawMoney(&acc); break;
@@ -795,3 +795,4 @@ int main(void) {
     mainMenu();
     return 0;
 }
+//so welcome to my banking system project hopes you like it and find it useful.
