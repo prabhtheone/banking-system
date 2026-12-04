@@ -16,6 +16,7 @@
  */
 
 // ctype.h: character checking functions like isdigit(), isspace() and iscntrl().
+
 #include <ctype.h>
 // errno.h: tells us when number conversion functions fail.
 #include <errno.h>
@@ -34,7 +35,6 @@
 // time.h: used to create transaction date/time stamps.
 #include <time.h>
 #include "ui.h"
-
 // File where Account structures are permanently stored.
 #define ACCOUNTS_FILE "accounts.dat"
 // File where Transaction structures are permanently stored.
