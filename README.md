@@ -17,6 +17,23 @@ A terminal-based banking simulation written in C. It is a small project for prac
 - Save account and transaction records locally between runs.
 - Use a small ANSI terminal interface; set `NO_COLOR=1` to disable colour.
 
+## Program flow
+
+```mermaid
+flowchart TD
+    A[Terminal menu] --> B[Create account or authenticate]
+    B --> C[Validate user input]
+    C --> D[Account operations]
+    D --> E[Update account record]
+    D --> F[Append transaction record]
+    E --> G[(accounts.dat)]
+    F --> H[(transactions.dat)]
+    D --> I[Display balance, dashboard or history]
+```
+
+The program is a single-process console simulation. Account and transaction records are stored as local binary files in the current working directory.
+
+
 ## Build and run
 
 Requirements: a C11 compiler (GCC or Clang) and Make.
@@ -41,6 +58,9 @@ make clean    # remove the executable and local test data
 ```
 
 The test script runs the program in a temporary directory. It covers account creation, input validation, deposits, withdrawals, PIN changes, menu end-of-input, transfers, and transaction history. The sanitizer target requires compiler and runtime support for AddressSanitizer and UndefinedBehaviorSanitizer.
+
+Coverage includes account creation and persistence, blank/invalid input, invalid PINs and account IDs, deposits and withdrawals, self-transfer rejection, successful transfers with both balances and recipient history checked, malformed transaction-history records, PIN changes, and end-of-input handling. Tests use temporary directories so they do not overwrite local demo data.
+
 
 ## Files
 
